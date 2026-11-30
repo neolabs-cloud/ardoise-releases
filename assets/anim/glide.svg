@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="330" viewBox="0 0 600 330" role="img" aria-label="Ardoise Glide: a running VM moves to another host and storage with no downtime">
+<title>Ardoise Glide</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+.vm{animation:mv 8s cubic-bezier(.6,0,.25,1) infinite}
+@keyframes mv{0%,20%{transform:translate(0,0)}45%,75%{transform:translate(262px,0)}95%,100%{transform:translate(0,0)}}
+.disk{animation:dk 8s cubic-bezier(.6,0,.25,1) infinite}
+@keyframes dk{0%,22%{transform:translate(0,0)}47%,73%{transform:translate(262px,0)}97%,100%{transform:translate(0,0)}}
+.trail{opacity:0;animation:tr 8s ease infinite}
+@keyframes tr{0%,20%{opacity:0}28%,40%{opacity:1}50%,100%{opacity:0}}
+.tick{animation:tk 1s steps(1) infinite}
+@keyframes tk{50%{opacity:.35}}
+.beat{animation:beat 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes beat{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="600" height="330" rx="16" fill="#0F1519" stroke="#1B262D"/>
+<text x="28" y="44" fill="#5FB3C9" font-size="13" font-weight="700" letter-spacing="3">ARDOISE GLIDE</text>
+<text x="28" y="72" fill="#E6ECEE" font-size="22" font-weight="800">Move a running VM. Nobody notices.</text>
+<g>
+<rect x="28" y="96" width="250" height="150" rx="12" fill="#151E24" stroke="#24323A"/>
+<circle class="beat" cx="48" cy="118" r="5" fill="#3DBE6E"/><text x="60" y="123" fill="#E6ECEE" font-size="14" font-weight="700">ORBIT-01</text>
+<rect x="290" y="96" width="282" height="150" rx="12" fill="#151E24" stroke="#24323A"/>
+<circle class="beat" cx="310" cy="118" r="5" fill="#3DBE6E"/><text x="322" y="123" fill="#E6ECEE" font-size="14" font-weight="700">ORBIT-02</text>
+</g>
+<path class="trail" d="M178 160 H420" stroke="#5FB3C9" stroke-width="2" stroke-dasharray="4 6"/>
+<g class="vm"><rect x="44" y="140" width="138" height="40" rx="9" fill="#1F7F9A"/><text x="58" y="165" fill="#fff" font-size="14" font-weight="700">WAFFLE-01</text><circle cx="168" cy="160" r="4" fill="#B8F0C8"/></g>
+<g class="disk"><rect x="44" y="192" width="138" height="34" rx="8" fill="#1B262D" stroke="#2D3E47"/><text x="58" y="214" fill="#B7C3C8" font-size="12.5" font-weight="600">disk · ROCKET-NAS</text></g>
+<rect x="28" y="262" width="544" height="44" rx="10" fill="#151E24"/>
+<text x="46" y="290" fill="#7E8E96" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">ping WAFFLE-01</text>
+<text class="tick" x="190" y="290" fill="#7FD69B" font-size="13" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">reply 18 ms</text>
+<text x="554" y="290" fill="#7FD69B" font-size="13" font-weight="700" text-anchor="end">0 dropped</text>
+</svg>

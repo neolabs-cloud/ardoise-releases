@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-label="NeoLabs Ardoise. Every server. One cluster.">
+<title>NeoLabs Ardoise. Every server. One cluster.</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+.up{opacity:0;animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.75s}.d5{animation-delay:1s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.orbit{transform-origin:141px 124px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.beat{animation:beat 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.b2{animation-delay:.5s}.b3{animation-delay:1s}
+@keyframes beat{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.5)}}
+.ekg{stroke-dasharray:180;stroke-dashoffset:180;animation:ekg 2.4s linear infinite}
+.e2{animation-delay:.8s}.e3{animation-delay:1.6s}
+@keyframes ekg{to{stroke-dashoffset:-180}}
+.glide{animation:glide 7s cubic-bezier(.6,0,.25,1) infinite}
+@keyframes glide{0%,22%{transform:translateX(0)}42%,72%{transform:translateX(176px)}92%,100%{transform:translateX(0)}}
+.tag{opacity:0;animation:tag 7s ease infinite}
+@keyframes tag{0%,24%{opacity:0}30%,40%{opacity:1}48%,100%{opacity:0}}
+.shield{animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
+</style>
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#5FB3C9" opacity=".09"/></pattern>
+<radialGradient id="glow" cx="78%" cy="35%" r="55%"><stop offset="0" stop-color="#5FB3C9" stop-opacity=".16"/><stop offset="1" stop-color="#5FB3C9" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1280" height="500" rx="18" fill="#0F1519"/>
+<rect width="1280" height="500" rx="18" fill="url(#dots)"/>
+<rect width="1280" height="500" rx="18" fill="url(#glow)"/>
+<rect x=".5" y=".5" width="1279" height="499" rx="18" fill="none" stroke="#1B262D"/>
+
+<g class="up">
+<g transform="translate(86 62) scale(.2)"><g fill="#5FB3C9" fill-rule="evenodd" transform="translate(-35 -105)"><path d="M532 176C458 104 335 97 233 144C111 199 42 310 45 424C49 553 166 670 365 705C209 658 88 552 87 424C86 320 149 227 242 175C333 125 452 111 532 176Z"/><path d="M151 555C169 472 204 407 253 353L248 323L308 169L310 288L320 296H351L333 286L362 175L372 282L378 297Q410 304 435 318L460 348L573 364Q554 405 532 436L386 449C337 456 311 426 304 382C296 438 336 477 397 464C356 511 424 603 483 714C360 713 221 640 151 555Z M284 421Q254 472 240 532Q369 601 443 666C396 614 328 556 298 505Q278 468 284 421Z M374 324L398 351H442L423 337Z"/></g></g>
+<g class="orbit"><circle cx="141" cy="44" r="4" fill="#E6ECEE"/></g>
+</g>
+<text class="up d1" x="86" y="232" fill="#5FB3C9" font-size="15" font-weight="700" letter-spacing="5">NEOLABS</text>
+<text class="up d2" x="82" y="300" fill="#E6ECEE" font-size="74" font-weight="800" letter-spacing="-1.5">Ardoise</text>
+<text class="up d3" x="86" y="350" fill="#5FB3C9" font-size="30" font-weight="700">Every server. One cluster.</text>
+<text class="up d4" x="86" y="396" fill="#B7C3C8" font-size="18">A bare-metal hypervisor you run from any browser.</text>
+<text class="up d4" x="86" y="424" fill="#B7C3C8" font-size="18">Priced per host. No core counting.</text>
+
+<g class="up d5">
+<text x="700" y="104" fill="#7E8E96" font-size="13" font-weight="700" letter-spacing="2">CLUSTER-01 · 3 HOSTS</text>
+<g>
+<rect x="700" y="120" width="160" height="250" rx="14" fill="#151E24" stroke="#24323A"/>
+<circle class="beat" cx="722" cy="146" r="5" fill="#3DBE6E"/><text x="736" y="151" fill="#E6ECEE" font-size="15" font-weight="700">ORBIT-01</text>
+<path class="ekg" d="M716 178h32l8-14 10 26 8-12h70" fill="none" stroke="#3DBE6E" stroke-width="2" opacity=".8"/>
+<rect x="716" y="268" width="128" height="34" rx="8" fill="#1B262D"/><text x="728" y="290" fill="#B7C3C8" font-size="13" font-weight="600">PANCAKE-02</text>
+<rect x="716" y="310" width="128" height="34" rx="8" fill="#1B262D"/><text x="728" y="332" fill="#B7C3C8" font-size="13" font-weight="600">TACO-03</text>
+</g>
+<g>
+<rect x="876" y="120" width="160" height="250" rx="14" fill="#151E24" stroke="#24323A"/>
+<circle class="beat b2" cx="898" cy="146" r="5" fill="#3DBE6E"/><text x="912" y="151" fill="#E6ECEE" font-size="15" font-weight="700">ORBIT-02</text>
+<path class="ekg e2" d="M892 178h32l8-14 10 26 8-12h70" fill="none" stroke="#3DBE6E" stroke-width="2" opacity=".8"/>
+<rect x="892" y="310" width="128" height="34" rx="8" fill="#1B262D"/><text x="904" y="332" fill="#B7C3C8" font-size="13" font-weight="600">SALSA-05</text>
+</g>
+<g>
+<rect x="1052" y="120" width="160" height="250" rx="14" fill="#151E24" stroke="#24323A"/>
+<circle class="beat b3" cx="1074" cy="146" r="5" fill="#3DBE6E"/><text x="1088" y="151" fill="#E6ECEE" font-size="15" font-weight="700">ORBIT-03</text>
+<path class="ekg e3" d="M1068 178h32l8-14 10 26 8-12h70" fill="none" stroke="#3DBE6E" stroke-width="2" opacity=".8"/>
+<g class="shield"><path d="M1132 214l-22 8v14c0 13 9 22 22 27 13-5 22-14 22-27v-14z" fill="#123A28" stroke="#3DBE6E" stroke-width="2"/><path d="m1122 238 7 7 13-13" fill="none" stroke="#B8F0C8" stroke-width="3" stroke-linecap="round"/></g>
+<text x="1132" y="290" fill="#7FD69B" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1">HA PROTECTED</text>
+<rect x="1068" y="310" width="128" height="34" rx="8" fill="#1B262D"/><text x="1080" y="332" fill="#B7C3C8" font-size="13" font-weight="600">BAGEL-04</text>
+</g>
+<g class="glide">
+<rect x="716" y="214" width="128" height="40" rx="9" fill="#1F7F9A"/><text x="730" y="239" fill="#fff" font-size="14" font-weight="700">WAFFLE-01</text>
+<circle cx="830" cy="234" r="4" fill="#B8F0C8"/>
+</g>
+<g class="tag"><rect x="764" y="388" width="232" height="30" rx="15" fill="#123542" stroke="#1F7F9A"/><text x="880" y="408" fill="#9FDCEC" font-size="13" font-weight="700" text-anchor="middle">Ardoise Glide · 0 pings dropped</text></g>
+</g>
+</svg>

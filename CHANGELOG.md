@@ -2,81 +2,468 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
-Ardoise 0.9.68
+## Ardoise 0.9.68
 
-Ardoise 0.9.67
+### New
+- **A new Ardoise HA page.** HA is now turned on from a large tile at the top of the page, with a short explanation of how it works and which VMs it would protect. Turning it on first shows what to expect: the VMs that will be protected, the ones on a local disk that won't, the heartbeat and the spare room. When HA is on, the page shows it protecting your VMs with live heartbeats for each host, and Turn off sits at the bottom.
+- **Tree lines in the Datastore browser.** The folder tree on the left draws lines from each datastore and folder to what is inside, and any datastore or folder opens in place at any depth. The folder you are in stays highlighted with its parents open.
 
-Ardoise 0.9.66
+### Fixed
+- **Install guest tools uses the right CD/DVD drive.** When the guest tools disc is already in a drive (Windows setup puts it there), Ardoise now says which drive instead of putting a second copy in the first drive over the Windows disc. Otherwise it uses an empty drive.
+- **Provisioned space shows the real numbers.** The Storage page counted only disk files at a datastore's top, so datastores holding VM folders showed 0 B. It now counts the disks VMs use, and on shared datastores the disks of VMs on every host of the cluster.
+- **Running for after a live move.** A VM moved live to another host keeps counting from when it really started, instead of from when it landed on the new host.
+- **Switching hosts in the Datastore browser.** On a host that doesn't have the datastore you had open, Ardoise now opens that host's own datastore instead of a "not found" error.
 
-Ardoise 0.9.65
+## Ardoise 0.9.67
 
-Ardoise 0.9.64
+### New
+- **Leftovers on datastores, shown and cleaned up.** At a datastore's top, the Datastore browser now tags each folder "In use by" the VM that uses it, or "Not used" with the reason, and shows each folder's size. When folders are left over, a banner says how many and how much space, and Review leftovers lists them across the whole cluster so you can remove them after a look. VM folders in use, backups and ISO files are never listed. If a host can't be reached, nothing is marked as not used.
 
-Ardoise 0.9.63
+### Fixed
+- **Moves leave no copy behind.** Moving a VM to another datastore now also removes its old folder once it holds no disks, as ESXi does.
 
-Ardoise 0.9.62
+## Ardoise 0.9.66
 
-Ardoise 0.9.61
+### Fixed
+- **Moving VMs onto a NAS share that squashes root (found the cause).** Ardoise's management service sees datastores read-only for safety, and all its datastore writes go through a small root file service. The NAS checks added in 0.9.62 to 0.9.65 wrote their test files from the management service itself, so they could never learn which user the NAS gives new files, and the disk file kept being created with an owner the NAS refuses. The checks and the direct file creation now go through the file service, so new disk files on such a share get the share's own owner and moves onto it work.
 
-Ardoise 0.9.60
+## Ardoise 0.9.65
 
-Ardoise 0.9.59
+### Fixed
+- **Moving VMs onto a NAS share that squashes root.** 0.9.64's fix did not take effect in the field: moving a VM's disk onto such a share still stopped with "Operation not permitted". When the share refuses the hypervisor's file creation, Ardoise now makes the disk file directly on the share, then carries on with the move. The same applies to new VMs and added disks on such a share. Ardoise also notes in its log which owner it used, to make any further NAS issue quick to diagnose.
 
-Ardoise 0.9.58
+## Ardoise 0.9.64
 
-Ardoise 0.9.57
+### Fixed
+- **VM disks on NAS shares that squash root.** A NAS share set to squash root (All Squash, as on UniFi Drive) runs VMs fine, but Ardoise could not make new disk files there, so moving a VM's disk onto it failed with "Operation not permitted". Ardoise now makes disk files on such shares owned by the share's own user, so new VMs, added disks and moves onto the NAS work. No change on the NAS needed.
+- **The "Not VM disks" label is gone** for these shares. Ardoise now checks a share by writing and reading a test file, and only warns when this host can't write to it at all.
+- **One snapshot change at a time.** While a snapshot is being taken, reverted or deleted, the Snapshots tab says so and its buttons wait. A second click gets a plain answer instead of a technical error.
+- **Recent tasks shows the whole message.** A long result now wraps instead of being cut off at the window's edge.
 
-Ardoise 0.9.56
+## Ardoise 0.9.63
 
-Ardoise 0.9.55
+### Fixed
+- **Console Upload into Windows VMs.** The copy through the guest tools now goes in small pieces. Before, the Windows guest tools stalled on the first piece, so the upload failed after a minute and left an empty file on the desktop.
+- **The upload panel shows the copy into the VM.** The bar's first half is the trip to the host, the second half the copy into the VM ("Copying into the VM: 40 MB of 155 MB"). Cancel is greyed out while the VM copy runs.
+- **A failed copy cleans up after itself.** The partial file is removed from the VM, and the message says what went wrong instead of "no guest tools".
 
-Ardoise 0.9.54
+## Ardoise 0.9.62
 
-Ardoise 0.9.53
+### New
+- **Upload from the console.** A new Upload button in the VM console, next to Paste text. Drop a file or choose one (up to 2 GB). With the guest tools running it lands on the Public Desktop (C:\Users\Public\Desktop) on Windows or in /tmp on Linux. Without the guest tools (or during Windows setup) Ardoise puts it on a small disc named ARDOISE-UPLOAD in the VM's CD/DVD drive, with Eject disc. Admins only; each upload shows in Recent tasks.
 
-Ardoise 0.9.52
+### Changed
+- **No scrolling inside tiles.** Every tile now shows all its content on every desktop window. Only long lists (tables, VM lists, file lists) scroll in their card; when a page holds more than fits, the page scrolls as a whole. The release checks now fail any tile that scrolls inside, down to 650 px tall windows.
+- **NFS datastores that can't hold VM disks are named.** When a NAS maps root to another user (root squash or all squash), Ardoise now says so when you add the datastore and on its details ("Backups, templates and ISOs. Not VM disks"). Move VM no longer offers it as a disk destination, and a move to one stops with a plain message instead of "Operation not permitted".
+- **Windows 11 shows as Windows 11.** Windows 11 reports itself as Windows 10 to the guest tools; Ardoise now reads the build number and names it correctly.
+- The Storage list's location column wraps, so the Used column is never cut off on smaller windows.
+- On phones the console's Full screen button is hidden (iPhone browsers can't use it), so the toolbar stays on one row.
 
-Ardoise 0.9.51
+## Ardoise 0.9.61
 
-Ardoise 0.9.50
+### New
+- **Ardoise HA.** A new HA tab under Cluster. Turn it on, and when a host fails, its VMs on shared datastores start again on the hosts that are left. Off until you turn it on.
+- **Two signals before a restart.** A VM starts elsewhere only when every host that still answers has lost the failed host's heartbeat, and the VM's lease on the shared datastore is more than 3 minutes old. A network blip never starts a second copy.
+- **Restart priority.** Set each VM to High, Medium, Low or Off. High VMs start first, each on the host with the most free memory. VMs on a host's own disks can't restart elsewhere and are marked Local disk.
+- **Cut off hosts stop their VMs.** A host that loses every other host and its shared datastore stops its protected VMs before the others start them. If a VM won't stop, the host restarts itself, as a watchdog would. You can choose to leave them running instead.
+- **Heartbeat.** Each host shows a heart: green when it answers, orange when a beat is late, a red outline when it is down. Also on the cluster Overview.
+- **After a failover** the HA tab shows what happened and where each VM went, with Move VMs back once the host is back. A returning host never starts a VM that now runs elsewhere, and removes its old copy (disks kept).
+- **Alerts:** VMs restarted by Ardoise HA, a VM that could not restart, and a cut off host that stopped its VMs.
 
-Ardoise 0.9.49
+## Ardoise 0.9.60
 
-Ardoise 0.9.48
+### Changed
+- **Change tenants on your NeoLabs account.** On the Tenants page (when every tenant is in use) and in Host › Licensing, the tenant links now open your NeoLabs account in a new tab, where you add or remove tenants yourself. The new key reaches every host within 15 minutes.
+- **Faster tenant changes.** Hosts whose license includes Tenant hosting now check in with NeoLabs licensing every 15 minutes instead of once a day (spread out, and slower after failures).
+- **Help for this page** now opens the matching Help Center page on Cluster, Hardware, Security, Users and Configuration backup.
 
-Ardoise 0.9.47
+## Ardoise 0.9.59
 
-Ardoise 0.9.46
+### Changed
+- **Backups keep the number set in the job.** Backups made by a job that was deleted ("Old job") now count toward the Keep of the job that backs up the VM to the same datastore, so they are removed oldest first instead of piling up. Back up now backups are never removed by themselves. Their rows read "Old job · counts toward <job>".
+- **Update the agent from the migration card.** When a newer agent is ready, the card offers Update the agent. The agent on the server (Windows or Linux) fetches it from Ardoise, checks it, and restarts on it within about a minute; copies carry on where they were. Never during cut over. Agents from 0.9.59 on can do this; older ones are installed again once.
+- **Add to a job from Backups.** "VM has no scheduled backup" now has Add to a job, to put the VM in a backup job in one step (or start a new job with it ticked).
 
-Ardoise 0.9.45
+## Ardoise 0.9.58
 
-Ardoise 0.9.44
+### Changed
+- **The Linux guest tools disc ejects by itself a minute after the tools answer** (it waited 10 minutes of the tools answering without a break). The Windows tools disc keeps the longer wait, since Windows installs drivers and can restart during setup.
+- The VM page shows "ejects by itself in N min" next to a guest tools disc while Ardoise is about to eject it.
+- Recent tasks and the task list show the datastore's own name (DATASTORE-01, not datastore1).
 
-Ardoise 0.9.43
+## Ardoise 0.9.57
 
-Ardoise 0.9.42
+Cloud Migration polish from the Windows and Ubuntu test migrations.
 
-Ardoise 0.9.41
+### Changed
+- **A migrated VM gets the memory the server has installed** (a 2 GB server gets 2 GB). It used to get what the guest reports as usable, about 1.6 GB on Linux. Memory always shows as a clean number.
+- **The agent turns itself off in the migrated copy.** A VM made from a migrated server has a new hardware id, so the agent knows it is a copy and never starts there. The original server keeps its pairing.
+- **Old file versions in the bucket are removed** when a migration finishes or is removed. Buckets that keep old versions (Backblaze B2 does by default) no longer bill for hidden copies until a lifecycle rule clears them.
+- **The wizard suggests a free VM name** (SRV-01-2 when SRV-01 already exists).
+- **Cut over waits until the old server is really off** before it starts the VM by itself, and the card says so when the server is still on 5 minutes after the final copy.
+- Migration card: Setup is ticked as soon as the copy is set up; time left reads "about 5 min" (no more "left" twice); the left column wraps instead of cutting off; a finished migration shows the VM it runs as instead of "Last sync".
+- Disks read plainly: "/, /boot" or "C:, D:" (was "/boot /").
+- The VM page shows the datastore's own name (DATASTORE-01, not datastore1).
 
-Ardoise 0.9.40
+### Fixed
+- Reset or Restart from Ardoise is shown as done by Ardoise, not "restarted inside Linux".
+- The power toast reads "restarting" or "resetting" (was "reset sent").
+- The VM page looks again every 10 seconds until the guest tools answer after a start or restart (it showed "Installed, not running").
+- The uninstall script prints its last line when pasted line by line.
 
-Ardoise 0.9.39
+New agents come with this release: run the install command again on the server to update the agent.
 
-Ardoise 0.9.38
+## Ardoise 0.9.56
 
-Ardoise 0.9.37
+Cloud Migration you can follow from Ardoise alone, and an agent that comes off in seconds.
 
-Ardoise 0.9.36
+### Changed
+- **One bar for the whole migration:** each migration card shows one percentage from 0 to 100% (setup to 5%, first copy to 75%, VM disk to 80%, in sync holds at 80% until you cut over, final sync to 95%, starting here to 100%), the steps with checkmarks, when it started, time left, data stored here and speed, and one line that says what happens next. 100% means every step finished.
+- **A sync shows on the card while it runs**, with its progress, instead of only in the agent window. Cut over during a sync starts right after it.
+- **Faster through Cloud Storage:** Ardoise reads 16 pieces from the bucket at once and looks again right away while pieces are waiting, so it keeps up with a fast upload.
+- **Cut over finishes by itself:** when the server shuts itself down for the cut over, the VM starts here about a minute later with nothing to click. Start here now is there to go sooner, and a server that checked in lately is a warning you can confirm, not a refusal.
+- **Building the VM disk at cut over is faster** (16 reads at once, written out of order) and its progress shows on the card.
+- **Remove migration** clears the card at once; the bucket folder and copies are removed in the background.
+- **The agent log** of a migration starts at its own pairing, without lines from earlier migrations on the same server.
 
-Ardoise 0.9.35
+### Fixed
+- Uninstalling or updating the agent takes seconds: Ardoise gets 15 seconds to hear it, stopping the agent ends an upload in flight, and a leftover shadow copy is removed. Before, an uninstall after the migration was removed waited for ever.
+- An agent whose migration was removed in Ardoise stops and says so once, instead of logging "The bucket can't be reached (404)" every few seconds.
 
-Ardoise 0.9.34
+### New
+- **Uninstall script** for the Windows agent (Uninstall-NeoLabsAgent.ps1): removes the agent in under a minute, whatever state it is in.
 
-Ardoise 0.9.33
+New agents come with this release: run the install command again on the server to update the agent.
 
-Ardoise 0.9.32
+## Ardoise 0.9.55
 
-Ardoise 0.9.31
+Cloud Migration agent: steady upload and clean updates.
+
+### Changed
+- **Steadier copy through Cloud Storage:** the agent reports its progress to Ardoise on the side, so reading the disk never stops while it waits for an answer. Before, the upload ran in short bursts with about 10 seconds idle in between.
+- **Agent window:** the NeoLabs mark and name sit in the middle of the left band.
+
+### Fixed
+- Installing a newer Windows agent over an older one no longer fails (msiexec 1603, error 2753) and no longer leaves the server without an agent.
+
+New agents come with this release: run the install command again on the server to update the agent.
+
+## Ardoise 0.9.54
+
+Cloud Migration that keeps going and goes faster, from the first test outside the network.
+
+### Changed
+- **Faster through Cloud Storage:** empty space on a disk is sent as one short message instead of one per 4 MB, the agent sends 8 pieces at once through the bucket (4 before), Ardoise reads 12 at once, and the agent no longer waits up to 30 seconds for new upload links.
+- **Clear reason when cloud storage refuses:** when the provider refuses Ardoise (for example a daily download cap reached), the migration card says so instead of saying the server isn't checking in.
+- **The agent window never shows the private Cloud Storage link;** it says "through Cloud Storage".
+- **Backups, Last night:** a VM counts as backed up when it has a backup today or yesterday, so a run that starts at 10 PM and ends after midnight reads as one night.
+
+### Fixed
+- A connection the bucket drops while the Windows agent sends a piece is tried again instead of stopping the whole copy.
+- The Migration page keeps refreshing after Try again now and while a failed copy waits for its retry.
+- Time left on a migration card comes from recent progress only, so a pause no longer shows hours too many.
+
+New agents come with this release: start a new migration (or install the agent again) to get them.
+
+## Ardoise 0.9.53
+
+A new Backups page: everything on one screen.
+
+### Changed
+- **Backups at a glance:** five tiles at the top show last night's backups, the next run, how many VMs are in a backup job, the space backups use and the last 10 days (backed up, warnings, failed, and the last problem).
+- **Jobs as tiles:** each scheduled job is a tile with its schedule, its next run, how its last run went and its Actions menu. With many jobs, the tiles scroll in their own row and the page still fits the window.
+- **One card, two tabs:** Backups by VM and From other hosts share one card. Open all and Close all work on the open tab, and the tab you used last is kept.
+- VMs backed up by their tenant's schedule count as protected.
+- **Agent log:** pressing Start copying on a migration adds a line with who pressed it.
+
+### Fixed
+- The Scheduled jobs list no longer gets cut off when the page fills up.
+
+## Ardoise 0.9.52
+
+Cloud Migration: migrate a server from another site or another cloud through your own Cloud Storage bucket.
+
+### New
+- **Copy through Cloud Storage:** when you install the agent for a migration, choose Copy through: Directly to this host, or Cloud Storage with one of your buckets. Through Cloud Storage the server never reaches this host: it pairs, takes its commands and sends its copies through the bucket, and this host takes them from there.
+- **Nothing to set up on the server:** the one install command downloads the agent from your bucket and pairs it. The server only gets links to its own migration's folder, never the bucket's key, so it can't see anything else in the bucket.
+- **Both legs on the card:** while copying, the card shows the server into the bucket and the bucket into this host. Pieces are taken out of the bucket as soon as they arrive, so the bucket only holds what is on its way.
+- **Cleans up by itself:** when the VM runs here, or the migration is removed, its folder in the bucket is emptied.
+- Everything else works as it does directly: Pause, Resume, Copy now, Copy speed, Agent log, cut over and the automatic shutdown.
+
+### Notes
+- A server migrated through Cloud Storage needs the 0.9.52 agent. Agents already installed are not changed.
+
+## Ardoise 0.9.51
+
+A cleaner Storage page, faster VM creation after a migration, and clearer cut over.
+
+### New
+- **Storage:** the selected datastore's details sit in one wide tile beside the ISO library: usage, disk or location, status, thin disks, device, format, what it is used for and what lives on it, all at a glance.
+- **Cut over:** the button reads Start cut over when Now is chosen, and Schedule cut over for a later time.
+- **Progress when the migrated VM is made:** the "Migrate with NeoLabs Ardoise Agent" task shows a percentage.
+- **Faster VM creation after a migration:** the VM's disk is made straight from the last copy instead of being written out first, so it is written once instead of twice.
+
+### Fixed
+- **VMs list Used space with snapshots:** a VM with a snapshot showed only its newest layer. Used space now counts the whole disk with its snapshots.
+- **After the final copy:** the card says "Final copy stored · the server is off" once the server shuts down, instead of a warning that it is not seen.
+- **In progress tile:** counts every migration that is copying, saving, paused, failed or starting, so it no longer shows a number with "Nothing in progress".
+
+## Ardoise 0.9.50
+
+Migrations are run entirely from Ardoise, copy faster, and finish cleanly. The Storage page shows every datastore at a glance.
+
+### New
+- **Everything from the Migration page:** Copy now, Try again now after a failed copy, Pause and Resume copying, Copy speed and Cut over are all on the card or its ⋯ menu. The agent picks each one up within a minute, even while it waits after a failed copy. Nobody needs to go to the server after installing the agent.
+- **Agent log in Ardoise:** the agent sends its log every minute. Open it from the card (Agent log) to see what the agent did and why a copy stopped, with what people did in Ardoise, a Problems filter and Download.
+- **Install step:** one command installs the agent and pairs it (from an RMM, PowerShell or a remote session); the installer stays as a second choice. The wizard moves on to the disks by itself once the server pairs.
+- **The agent window on the server is read only:** status, progress and errors, with no buttons to press. Copy now is gone from the window and the tray menu.
+- **Saving the copy:** after the last piece arrives, the card shows the VM disk being built, with progress, instead of a copy that looks stuck.
+- **Storage:** the datastore list shows every datastore without scrolling (up to 8 at a glance); the details tile is more compact so the tiles below fit.
+
+### Fixed
+- **First copies failed at 100% with "Ardoise can't be reached (The operation has timed out)":** Ardoise built the whole VM disk before answering the agent, which waited only 2 minutes. It now answers at once and builds the disk in the background.
+- **Copies were slower than the network:** the agent sent one 4 MB piece at a time and waited for Ardoise to store it. It now sends 4 at once while it reads the next ones, and Ardoise stores each piece as the agent compressed it instead of compressing it again.
+- **Copy now after a failure did nothing for 10 minutes:** the agent now asks Ardoise every minute while it waits.
+- **Time left:** the agent shows the same time left as Ardoise (it counted the empty part of the disk before). A stale "Next copy" time is no longer shown.
+- **In sync:** the card said changes are sent every 15 minutes; they are sent every hour.
+
+## Ardoise 0.9.49
+
+Migrations at full speed, a clearer Migration page, and pairing that works from the setup window.
+
+### New
+- **Copy speed:** a migration copies at full speed. At Start copying you can limit it instead (Mbps, in work hours or at all hours), and change it any time with Speed. The agent reads at normal priority during a migration. Cloud Protect copies keep their work-hours limit.
+- **Migration page:** one card per migration, on every host of a cluster: the steps (Paired, First copy, In sync, Cut over, Done), progress with the speed and time left, and Speed, Cut over, Show code or New code right on the card. The ⋯ menu has Copy speed and Remove migration. The tiles show what is in progress.
+- **Progress during the final sync:** the agent reports how far it read, so the final sync shows a percentage too.
+- **Cut over can shut the server down:** after the final sync, the agent shuts the server down (on by default), so nothing changes there after the last copy. Ardoise says when a server stops checking in.
+- **New code:** a migration whose code expired gets a new one without starting over.
+
+### Fixed
+- **Pairing from the setup window:** saving failed with "The security identifier is not allowed to be the owner of this object".
+- **No 10 minute wait after pairing:** a migration no longer tries to copy before its disks are chosen, and a "not yet" answer is asked again after a minute. The silent install now says "Continue in Ardoise".
+
+## Ardoise 0.9.48
+
+Agents pair on servers with no roles.
+
+### Fixed
+- **Pairing refused with "Ardoise answered 422":** on a Windows server with no roles (not a domain controller, file server, SQL or web server), the agent sent its empty list of roles in a form Ardoise refused. The agent now sends it correctly, and Ardoise accepts both forms, so agents already installed pair too.
+- **The agent shows why Ardoise refused:** when Ardoise answers with plain text, the agent shows that text instead of only a number.
+
+## Ardoise 0.9.47
+
+Agents pair in seconds on busy servers.
+
+### Fixed
+- **Pairing no longer runs out of time:** some Windows servers took minutes to answer the questions the agent and the Converter ask about them (41 seconds for the roles alone on one server). Both now read the network cards, disks, roles and shared folders a faster way, in seconds.
+- **Console window:** the space around the VM screen is dark like the rest of the window, no longer grey.
+
+## Ardoise 0.9.46
+
+A new console window and VM page, and agents that pair without hanging.
+
+### New
+- **Console window:** Ctrl+Alt+Del is one button at the top right. Beside it: Snapshot, Paste text, Send keys (Windows and Linux keys, now with Win+L, Ctrl+Shift+Esc and Ctrl+Alt+Backspace) and Keyboard, the full on-screen keyboard with F1 to F12 and Delete for Mac users. The screen size shows at the bottom.
+- **VM page:** the console sits at a fixed place and size on the left and always shows the whole screen, never cropped or scrolled. CPU, memory, disk and network for the last hour sit above four tiles of the same size: Guest OS, General, Hardware and Notes. Open console, Snapshot, Back up now and Move are under the console. On a desktop the page fits the window.
+- **Show code on a migration waiting to pair:** opens the pairing step again with the code, Copy, the agent downloads and the silent install command, for as long as the code works.
+
+### Fixed
+- **The agent no longer hangs on Pairing:** describing the server could freeze when Windows PowerShell wrote progress messages. The agent now reads them, gives up after 3 minutes with a clear message, and hides an old error while it tries again.
+
+## Ardoise 0.9.45
+
+Cloud Storage, a recovery passphrase you confirm you saved, and agents that pair out of the box.
+
+### New
+- **Storage › Cloud Storage:** add a bucket you own at Amazon S3, Backblaze B2, Wasabi or any S3-compatible storage. Pick the provider and region, give the bucket and its keys; Ardoise writes, reads and deletes a test file before it saves. Each bucket shows what this host keeps there, what it is used for and whether it connects (checked every day). Your provider bills you directly; the keys stay encrypted on this host.
+- **Configuration backup in the cloud:** tick Configuration backup on a bucket and each nightly copy is also sent there, encrypted with the recovery passphrase. The datastore copy still comes first.
+- **Recovery passphrase:** a step in first-time setup, and a warning on every page for administrators until it is saved. You confirm it by typing its last group back. Changing it asks you to save the new one.
+
+### Fixed
+- **Agents can pair with an updated host:** every update since 0.9.9 rewrote the host firewall without the agent and converter port (8445), so agents on the same network were refused. The port is now always open; it only answers agents with a pairing code or key.
+- **The agent says why it can't pair:** a closed port, a failed secure connection or an unknown name, instead of always "different networks".
+
+## Ardoise 0.9.44
+
+Know which server is migrating to which Ardoise, when several hosts migrate on one network.
+
+### New
+- **Paired servers** on the Migration page: every server with the NeoLabs Ardoise Agent, its IP address, Windows or Linux, its migration ID, who started it, its status and when it was last seen. In a cluster it lists every host's servers with an Ardoise host column; search by server or migration ID and filter by host. Click a server on another host to open its migration there.
+- **Migration ID** (like MIG-4F2A9C) on each migration, the same in Ardoise and on the server.
+- **The agent shows where it belongs:** its window shows the Ardoise host and address it is paired with, the migration ID, who started it and this server's name. Hovering over the tray icon shows the host and migration ID.
+- **A code from a second Ardoise:** the agent says which host the server is already migrating to and keeps it, unless you choose Pair here instead (that migration then shows Agent removed). On Linux: neolabs-agent pair --replace.
+
+### Improved
+- **Updates page:** the release notes take the room left on the page; Get updates and Roll back keep their own height.
+- **Agent tray menu:** Quit replaces Hide this icon. It closes the icon only; copying keeps running and the icon comes back at the next sign-in.
+- **After installing or updating the agent,** setup opens only while the server is not paired.
+- A migration whose agent was uninstalled or paired elsewhere shows Agent removed.
+
+## Ardoise 0.9.43
+
+A fix release for two problems found testing 0.9.42.
+
+### Fixed
+- The NeoLabs Ardoise Agent for Windows installs without error 2753 and uninstalls without error 2762. Its pairing steps now run inside the install, where Windows expects them.
+- An agent installed from 0.9.42 that will not uninstall: download the agent again from this host and run it. It replaces the old one, and after that it uninstalls normally.
+- Storage and Backups no longer scroll a little on desktop. Each list scrolls inside its own card, also when backups from other hosts are shown.
+- Updating or removing the agent closes its tray icon first, so Windows does not ask to close programs or restart. Updating an agent that is already paired no longer opens the setup window again.
+
+## Ardoise 0.9.42
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### New
+- **Every desktop page fits the window.** On a computer the page itself never scrolls any more: the window is the page, and long lists scroll inside their own card. Phones and tablets still scroll the page.
+- **Tenants dashboard.** Each tenant is a card with its vCPU, memory and storage bars (amber at 80% or more), its VMs, users and last backup. Up to four tenants get big cards with Create VM and Move a VM here; more tenants get compact cards in two columns with a Search box. The four tiles on top show tenants, vCPUs and memory in use, and last night's backups (a failed one in red).
+- **NeoLabs Ardoise Agent.** The agent has its new name everywhere (installer, service, tray, Apps and features, Linux package description) and a new setup window: the logo centered at the top, the three steps listed, one box for the pairing code. Paste the code alone or the whole line Ardoise copies (code and address); the address stays hidden behind Change address. The Windows installer downloaded from Ardoise is named after this Ardoise, so the agent comes set to it. When the server can't reach Ardoise, the agent says so in about 20 seconds and what to check, instead of waiting minutes.
+
+### Improved
+- **Virtual Machines:** the two groups are headed HOSTS and TENANTS.
+- **Migration fits one screen:** an empty list says Nothing yet with a New migration button, saved sources have a ⋯ menu, and What can be migrated is one short line each (details on hover).
+- **Datastore browser:** dates read Nov 3, 2026 · 3:24 PM, folder badges sit on their own small line under the name, long names in the tree end with … instead of wrapping, and the side panel is headed Details. The list shows Name, Type, Size and Modified; which VM uses a file shows in Details.
+- **Tenants on iPhone:** each tenant is one short card (VMs, vCPUs, memory and last backup in two lines).
+- **Pairing code wording:** "Works once, for the next 4 hours." The Copy button copies the code and this Ardoise's address in one line.
+
+### Fixed
+- **Notification tiles on iPad (landscape):** four tiles share two columns, so the switches and channel names are no longer cut off.
+
+## Ardoise 0.9.41
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### Improved
+- **Backups on iPhone.** On a VM's Backups tab and on the Backups page, each backup is one line (date, then size, how and job) with a ⋯ menu for Restore, Browse and Delete. The three newest show, with Show all below.
+- **The console's event log speaks plainly:** a VM started or stopped, backed up or moved, a network link up or down. System messages stay out.
+- **Larger F2 menus** on big screens (1440p and up), so they stay readable.
+
+### Fixed
+- **Every host shows the same backup dots.** The 10-day dots now combine every host's runs, so a VM backed up on another host shows green here too.
+- **A new job shows Never** as its last run until it really runs.
+- **Dates on a VM's Backups tab** match the Backups page.
+
+## Ardoise 0.9.40
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### New
+- **Backups across the whole cluster.** Backup and snapshot jobs belong to the cluster. New job, Edit and Back up now list every VM in the cluster, grouped by host, whichever host is open, and each host backs up the VMs it holds. A job keeps working when its VMs move. Existing jobs carry over by themselves (jobs of the same name on several hosts become one).
+
+### Fixed
+- **A host stays responsive while it backs up a powered-off VM to a NAS.** The copy used to pile gigabytes of unsent data in memory, and the whole host (its pages and its answers to the other hosts) stalled behind it, so the cluster showed it as not responding. The copy now sends each piece before the next, and every host keeps queued writes small.
+- **The window always opens.** Refreshing the page while another host was slow could leave it blank for several seconds. It now draws right away and fills in the tenants as they arrive.
+- **A cluster update waits for each VM to finish moving back** before the next host goes into maintenance. It could stop with "another migration job is already running".
+- **No "host left out" warning** for a host that already runs the new version.
+
+## Ardoise 0.9.39
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### New
+- **Backups tab on every VM page.** Next to Summary, Monitor and Snapshots: the VM's backup job, its last 10 days with the reason for any failure, its last backup with **Back up now**, and all its backups with Restore, Browse and Delete.
+
+### Fixed
+- **A host stays Connected while it backs up a powered-off VM.** Copying a large disk could keep the host from answering the other hosts for a few minutes, so the cluster showed it as not responding. Big copies now run apart, and a host always answers.
+- **A backup no longer cancels a VM's move between hosts.** When a scheduled backup started while a VM was moving (for example right after a cluster update), the backup failed and stopped the move. A backup now waits for the move to finish and runs on the host where the VM lands. A move also waits for a running backup.
+- **The console's event log shows clock times** and leaves out the routine sensor reading every two minutes.
+
+## Ardoise 0.9.38
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### Fixed
+- **A VM's page no longer fails while that VM is being backed up.** Opening the page during a backup could show "cannot open the folder … Storage source conflict". The backup and the page now share the VM's folder.
+- **Moving a VM into a tenant no longer starts that tenant's backup right away.** A tenant whose nightly backup had nothing to back up treated it as a missed run and caught up as soon as a VM joined. The VM is now backed up at the tenant's next scheduled time.
+- **A red or amber day on the Backups page says why.** Hover or tap the dot to see the time and the reason, for example "1:28 AM: the VM was started during the backup".
+
+## Ardoise 0.9.37
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### New
+- **Console themes.** The host's own screen comes in four looks, picked under F2 › System Customization › **Console Theme**. The change shows right away.
+  - **Modern** (the new default): brand panel on the left, terminal readout on the right.
+  - **Retro terminal**: an 80s phosphor screen with the VMs, network, services and a short event log.
+  - **Hero**: a large glowing mark next to the host name.
+  - **Minimal**: mark, host, address and health, with six tiles across the bottom.
+- **Show VM names on the console** (on by default) can be turned off on the same screen, since anyone at the monitor can read it without signing in.
+- The themes are light: only the health dot, a cursor, the clock and the live numbers redraw.
+
+## Ardoise 0.9.36
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### New
+- **Migrate with the NeoLabs Agent.** New migration › Windows or Linux machine has a third choice next to On this network and Over Tailscale: **Using the NeoLabs Agent**.
+  1. Pair the agent: download it for Windows or Linux and enter the code, or copy the silent PowerShell install, which installs and pairs in one step.
+  2. Disks and VM: tick the disks to migrate (the system disk always goes; leave large data disks such as file shares in place), then the VM name, datastore and network. Copying starts, and the copy stays in sync about once an hour.
+  3. Cut over, now, tonight or at a time you pick: a final sync, you shut the machine down and click **It's off, start here**, and the VM starts on this host with drivers added and the machine's own address.
+- **Clear finished** on the Migration page (was Clear history) also clears finished agent migrations and their copies.
+
+### Changed
+- **Cloud Protect is set aside for now.** Its pages no longer appear, so the focus stays on migration; the agent and its copy engine now serve migration. Nothing is deleted: copies already kept stay on their datastore. If you installed the Cloud Protect agent on a server, uninstall it from Apps and features (Windows) or with `apt remove neolabs-cloudprotect-agent` (Linux).
+- **The agent is now the NeoLabs Agent.** One agent that links a client's server to your Ardoise, starting with migration. Installer, Windows service, tray icon, setup window, Apps and features and the Linux package (`neolabs-agent`) all use the new name. On Windows, installing it replaces the old agent. On Linux, remove the old package first.
+
+## Ardoise 0.9.35
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### New
+- **Move to Ardoise (Cloud Protect).** Onboard a protected client onto your hosts in three steps, from the client's Actions menu:
+  1. **Servers and when.** Pick the servers and when their final copy runs: now, tonight at 8:00 PM, or a time you pick. Users keep working until then. Moving now during work hours shows a warning first.
+  2. **Shut down the originals.** After the final copy, copies stop and Ardoise asks you to shut each office server down and confirm it. The agent's last check-in helps you tell it is off. The agent never shuts a server down itself.
+  3. **Start on Ardoise.** The tenant and its LAN (in the office's own address range) are made, and the servers start from their final copies, domain controller first.
+- **A moved client is a tenant.** Nightly backup is on from the first night. Copies from before the move are kept 30 days, then removed; Remove old copies now frees the space sooner.
+
+## Ardoise 0.9.34
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### New
+- **Disks to copy (Cloud Protect).** On a protected server, More › Disks to copy... lists each disk with its drives, size and space used. Untick the disks you don't need copied: the agent takes no snapshot of them and never reads them, so they cost no bandwidth and no space. The disk the server starts from is always copied. The server row, the client page and the recovery plan show what is left out, because a recovered server starts without those drives.
+- **First copy waits 10 minutes after pairing,** so you can leave disks out before anything is sent. Copy now still starts it right away.
+
+### Agent
+- The Windows and Linux agents are 0.9.34. Install this version on new servers; it is needed for leaving disks out on Windows.
+
+## Ardoise 0.9.33
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### Fixed
+- **Cloud Protect agent installers on updated hosts.** Hosts updated to 0.9.32 (not installed from the ISO) had no agent installers: Download agent for Windows failed, and the PowerShell and Linux lines said the installer is not on this host yet. The update now brings them, and every update is checked to carry every Ardoise file the ISO has.
+
+### Improved
+- **Protect servers** has three steps: Client, Copies, Connect. The "Where they run" step is gone: the agent works the same on office, Hyper-V, VMware and cloud servers. The address hint on Connect says what to enter when the server is at another site.
+
+## Ardoise 0.9.32
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### New
+- **Cloud Protect (disaster recovery).** Keep an up-to-date copy of each client's servers on your hosts and run them here the moment theirs fail. In the navigator, under Cloud Protect:
+  - **Protect servers.** Pick or add the client, then install the NeoLabs Cloud Protect Agent on each server (Windows installer, one PowerShell line for ScreenConnect or Pulseway, or a Linux package) with the pairing code Ardoise shows. The first copy sends the whole server, then only what changed, every 15 minutes to once a day. The agent only reads the server: nothing on it is changed, no port is opened, no restart is needed, and it runs at background priority with a work-hours bandwidth limit.
+  - **Daily boot check.** Once a night the newest copy of each server is started in a closed network and its screen is saved. The client page shows the screenshot, Booted or Did not start with the reason, and the last 10 days.
+  - **Recover.** Pick the servers and the copy (by default the newest one that booted). Ardoise makes a tenant for the client with its own LAN in the office's address range and gateway, builds the VMs with their own names, MAC and fixed addresses, and starts them in order. A domain controller starts unplugged until you confirm the office one is off. The tenant is the client's home on Ardoise from then on.
+  - Copies are never changed once stored; every copy is kept 7 days, then one a day for 30 days.
+  - **Safe pairing.** The pairing code never travels over the network: the agent proves it knows the code for this host's certificate and only talks to that host afterwards. The PowerShell and Linux lines check the installer before running it. To move a server to another client, use Pair again on the server's More menu.
+
+### Improved
+- **Edit settings › VM Options** now uses tiles like Virtual Hardware and fits without scrolling. Both tabs keep the same window height.
+
+## Ardoise 0.9.31
+
+**Update (keeps your VMs):** Cluster › Updates › Update all hosts, or Host › Manage › Updates on each host.
+
+### New
+- **NeoLabs Ardoise.** The product now carries its full name and the NeoLabs Orbit mark: on the sign-in page, the top bar, About, the browser tab and its icon, the host console screen, the boot screen, the boot menu ("Install or upgrade NeoLabs Ardoise") and the installer. Buttons and links use the NeoLabs cyan.
+- **Change a tenant's network after setup.** Tenant › Network shows every setting of each of its LANs, with two buttons:
+  - **Edit network** changes the address range, gateway, VLAN, DHCP range and DNS. Reservations, port forwards, DNS servers and rules in the old range move to the new one. It shows which VMs get their new address from DHCP and which have a fixed address to change inside the VM. A new VLAN needs the network's VMs shut down first.
+  - **Rebuild network** starts the network over with a new range (and VLAN). No VM is deleted and they stay connected; port forwards, reservations, rules, VPN devices and the Tailscale sign-in are removed. You confirm by typing the tenant's acronym.
+
+### Changed
+- **No client accounts.** Tenants no longer have their own sign-ins: the Users tab, Invite user, the client portal and "Tenant admins may create VMs" are gone. You manage every tenant's VMs. Client accounts left on a host are kept on disk but can no longer sign in; deleting the tenant removes them.
+- The monthly usage report email stays available and is off unless you turn it on.
 
 ## Ardoise 0.9.30
 
@@ -162,7 +549,7 @@ Ardoise 0.9.31
 - **One folder per cluster or host on shared storage.** On a NAS datastore, a cluster or host keeps its backups, settings backups, ISOs and templates in its own top folder, so it is clear whose files are whose. A one-time "Organize datastore folders" task moves older files that clearly belong to this cluster or host, and leaves anything else where it is. In a cluster it waits until every host runs 0.9.26.
 - **Restore any backup on the NAS, on any host.** Backups made by another host on the same shared storage are listed with the host that made them and a health check. Restore one as a new VM on this host after a compatibility check, choosing its name, datastore and networks. The original backup is never changed. Register VM on a backup folder now offers to restore it.
 - **Guest OS set automatically.** Create VM picks Windows or Linux from the installer ISO. Once the guest tools run, a VM left as Other or set to the wrong family is corrected (it applies at the next power off). A family you chose yourself is never changed. Imports and migrations bring the right family too.
-- **Tenants: Company acronym.** The New tenant form suggests the acronym from the company name (for example ATS) and accepts 2 to 10 letters or digits in any case. It can be changed later under the tenant's Settings.
+- **Tenants: Company acronym.** The New tenant form suggests the acronym from the company name (for example NWT for Northwind Traders) and accepts 2 to 10 letters or digits in any case. It can be changed later under the tenant's Settings.
 
 ### Fixed
 - **"More" menus on phones** stayed closed when tapped. They open now.

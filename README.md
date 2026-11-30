@@ -1,17 +1,13 @@
 <div align="center">
 
 <a href="https://download.neolabs.cloud/ardoise">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img alt="NeoLabs Ardoise: virtualization without the licensing shock" src="assets/banner-dark.svg" width="100%">
-  </picture>
+  <img alt="NeoLabs Ardoise. Every server. One cluster." src="assets/anim/hero.svg" width="100%">
 </a>
 
 <br>
 
 <a href="https://github.com/neolabs-cloud/ardoise-releases/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/neolabs-cloud/ardoise-releases?style=for-the-badge&label=latest&color=1F7F9A&labelColor=0F1519"></a>
-<a href="https://download.neolabs.cloud/ardoise"><img alt="Downloads" src="https://img.shields.io/github/downloads/neolabs-cloud/ardoise-releases/total?style=for-the-badge&label=downloads&color=1F7F9A&labelColor=0F1519"></a>
+<a href="https://download.neolabs.cloud/ardoise"><img alt="Downloads" src="https://img.shields.io/badge/downloads-103-1F7F9A?style=for-the-badge&labelColor=0F1519"></a>
 <a href="https://neolabs.cloud/#pricing"><img alt="Community edition: free" src="https://img.shields.io/badge/community_edition-free-1E9E5A?style=for-the-badge&labelColor=0F1519"></a>
 <img alt="Platform: x86-64 bare metal" src="https://img.shields.io/badge/platform-x86--64_bare_metal-5E6E75?style=for-the-badge&labelColor=0F1519">
 
@@ -27,7 +23,7 @@
 
 </div>
 
-**Ardoise** is a bare-metal hypervisor. Boot the installer on your own server, answer a few questions, and manage hosts, virtual machines, storage and networks from any browser. It feels familiar to anyone who has run virtualization before, and it is priced per host, with no core counting.
+**Ardoise** is a bare-metal hypervisor. Boot the installer on your server, answer a few questions, and run every host, virtual machine, datastore and network from any browser. Cluster your servers, move running VMs between them with **Ardoise Glide**, and let **Ardoise HA** bring VMs back when a host fails. It feels familiar to anyone who has run virtualization before, and it is priced per host, with no core counting.
 
 *Ardoise* is French for *slate*.
 
@@ -35,6 +31,25 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
   <img alt="" src="assets/divider-light.svg" width="100%">
 </picture>
+
+## ⚡ New in Ardoise
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img alt="Ardoise Glide: a running VM moves to another host and new storage with no dropped pings" src="assets/anim/glide.svg" width="100%">
+      <h4>Ardoise Glide</h4>
+      Move a running VM to another host, and to other storage, in one step. Users keep working; in our lab a ping ran the whole time and never missed a reply.
+    </td>
+    <td width="50%" valign="top">
+      <img alt="Ardoise HA: when a host fails, its VMs restart on the other hosts" src="assets/anim/ha.svg" width="100%">
+      <h4>Ardoise HA <sup><code>in testing</code></sup></h4>
+      Every host checks in every few seconds. When one goes quiet, its VMs on shared storage restart on the hosts that answer, highest priority first. One button turns it on.
+    </td>
+  </tr>
+</table>
+
+<p align="center"><sub>Also new: a datastore browser that finds and cleans up leftover folders, tree lines in the folder pane, upload files straight into a VM from its console, and NAS shares that work out of the box.</sub></p>
 
 ## ✨ A look inside
 
@@ -63,23 +78,15 @@
       <p align="center"><sub><b>Storage.</b> Datastores, disk health and the ISO library.</sub></p>
     </td>
   </tr>
-  <tr>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screens/migration-dark.webp">
-        <img alt="Migration page" src="assets/screens/migration-light.webp">
-      </picture>
-      <p align="center"><sub><b>Migration.</b> Bring VMs over from another hypervisor or from export files.</sub></p>
-    </td>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screens/host-monitor-performance-dark.webp">
-        <img alt="Performance charts" src="assets/screens/host-monitor-performance-light.webp">
-      </picture>
-      <p align="center"><sub><b>Monitor.</b> CPU, memory, storage and network for the host and every VM.</sub></p>
-    </td>
-  </tr>
 </table>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/screens/host-monitor-performance-dark.webp">
+    <img alt="Performance charts" src="assets/screens/host-monitor-performance-light.webp" width="100%">
+  </picture>
+  <br><sub><b>Monitor.</b> CPU, memory, storage and network for the host and every VM.</sub>
+</p>
 
 <p align="center"><sub>The screenshots follow your GitHub theme: switch between light and dark to see both looks.</sub></p>
 
@@ -192,6 +199,8 @@ Ardoise connects to a host or a management server of the hypervisor you run toda
 | Production use | | ✅ | ✅ |
 | Backups and scheduled snapshots | | ✅ | ✅ |
 | Ardoise Cluster | | Up to 3 hosts per cluster | No host limit |
+| Ardoise Glide: move running VMs | | ✅ | ✅ |
+| Ardoise HA: restart VMs when a host fails | | ✅ (in testing) | ✅ (in testing) |
 | Tenants for service providers | | | Tenant hosting add-on |
 | Migration and import | | ✅ | ✅ |
 | Export to OVA and OVF | ✅ | ✅ | ✅ |
@@ -251,29 +260,9 @@ No download needed. In the web client, go to **Host › Manage › Updates** and
 
 ## 🗺️ Roadmap
 
-```mermaid
-timeline
-    title Ardoise releases
-    section Shipped
-        0.9.2 : Clone and VM templates : Phone and tablet layouts
-        0.9.3 : New storage pages and datastore wizard : Register a VM
-        0.9.5 : Migration, import and export
-        0.9.6 : Exports keep the VM's real hardware
-        0.9.8 : Welcome window with a free Community key : iPhone, iPad and Mac layouts
-        0.9.9 : Two-step sign-in : Hardware health : Configuration backup : Teams and Slack alerts
-        0.9.10 : Ardoise Cluster : Move running VMs between hosts : Shared datastores
-        0.9.11 : Ardoise Cluster in Professional, up to 3 hosts per cluster
-        0.9.12 : Tenants for service providers : Tenant users and backups : Monthly usage report
-        0.9.13 : PCI passthrough : Graphics for Plex and Jellyfin transcoding
-        0.9.14 : Reliable network unplug : Paste text in the console
-        0.9.15 : Send keys and an on-screen keyboard in the console
-        0.9.16 : One-button cluster update, text console, Linux guest tools offline
-    section Planned
-        Next : Remote support sessions
-        Later : Physical Windows machines : More migration sources
-```
+<img alt="Roadmap: Ardoise Cluster, GPU passthrough, migration and import, and Ardoise Glide shipped; Ardoise HA in testing; next, shared storage in one step and disks that grow in the guest; then Ardoise 1.0" src="assets/anim/roadmap.svg" width="100%">
 
-Plans can change. Watch this repository (**Watch › Custom › Releases**) to hear about each new version.
+<sub>Plans can change. Watch this repository (**Watch › Custom › Releases**) to hear about each new version, and see every change in the [release notes](CHANGELOG.md).</sub>
 
 ## 📚 Documentation and help
 

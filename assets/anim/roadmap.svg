@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-label="Ardoise roadmap: shipped, in testing, next, and 1.0">
+<title>Ardoise roadmap</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+.line{stroke-dasharray:1100;stroke-dashoffset:1100;animation:draw 2.6s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pt{opacity:0;animation:pop .5s ease forwards}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.p1{animation-delay:.2s}.p2{animation-delay:.6s}.p3{animation-delay:1s}.p4{animation-delay:1.4s}.p5{animation-delay:1.8s}.p6{animation-delay:2.2s}.p7{animation-delay:2.6s}
+.here{animation:here 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes here{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+</style>
+<rect width="1280" height="330" rx="16" fill="#0F1519" stroke="#1B262D"/>
+<text x="40" y="50" fill="#5FB3C9" font-size="13" font-weight="700" letter-spacing="3">ROADMAP</text>
+<text x="40" y="80" fill="#E6ECEE" font-size="24" font-weight="800">Where Ardoise is headed</text>
+<line x1="70" y1="170" x2="1210" y2="170" stroke="#1B262D" stroke-width="6" stroke-linecap="round"/>
+<line class="line" x1="70" y1="170" x2="900" y2="170" stroke="#5FB3C9" stroke-width="6" stroke-linecap="round"/>
+<g font-size="13">
+<g class="pt p1"><circle cx="100" cy="170" r="9" fill="#5FB3C9"/><text x="100" y="208" fill="#E6ECEE" font-weight="700" text-anchor="middle">Ardoise Cluster</text><text x="100" y="228" fill="#7E8E96" text-anchor="middle">Shipped</text></g>
+<g class="pt p2"><circle cx="270" cy="170" r="9" fill="#5FB3C9"/><text x="270" y="138" fill="#E6ECEE" font-weight="700" text-anchor="middle">GPU passthrough</text><text x="270" y="118" fill="#7E8E96" text-anchor="middle">Shipped</text></g>
+<g class="pt p3"><circle cx="440" cy="170" r="9" fill="#5FB3C9"/><text x="440" y="208" fill="#E6ECEE" font-weight="700" text-anchor="middle">Migration and import</text><text x="440" y="228" fill="#7E8E96" text-anchor="middle">Shipped</text></g>
+<g class="pt p4"><circle cx="610" cy="170" r="9" fill="#5FB3C9"/><text x="610" y="138" fill="#E6ECEE" font-weight="700" text-anchor="middle">Ardoise Glide</text><text x="610" y="118" fill="#7E8E96" text-anchor="middle">Shipped</text></g>
+<g class="pt p5"><circle class="here" cx="780" cy="170" r="12" fill="none" stroke="#3DBE6E" stroke-width="3"/><circle cx="780" cy="170" r="10" fill="#3DBE6E"/><text x="780" y="208" fill="#7FD69B" font-weight="700" text-anchor="middle">Ardoise HA</text><text x="780" y="228" fill="#7FD69B" text-anchor="middle">In testing · you are here</text></g>
+<g class="pt p6"><circle cx="980" cy="170" r="9" fill="#0F1519" stroke="#5FB3C9" stroke-width="3"/><text x="980" y="124" fill="#E6ECEE" font-weight="700" text-anchor="middle">Shared storage in one step</text><text x="980" y="142" fill="#E6ECEE" font-weight="700" text-anchor="middle">Disks that grow in the guest</text><text x="980" y="104" fill="#7E8E96" text-anchor="middle">Next</text></g>
+<g class="pt p7"><circle cx="1170" cy="170" r="13" fill="#0F1519" stroke="#E6ECEE" stroke-width="3"/><text x="1170" y="175" fill="#E6ECEE" font-size="11" font-weight="800" text-anchor="middle">1.0</text><text x="1170" y="208" fill="#E6ECEE" font-weight="700" text-anchor="middle">Ardoise 1.0</text><text x="1170" y="228" fill="#7E8E96" text-anchor="middle">Professional and</text><text x="1170" y="246" fill="#7E8E96" text-anchor="middle">Enterprise open</text></g>
+</g>
+</svg>
