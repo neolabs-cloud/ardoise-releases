@@ -2,6 +2,19 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.70
+
+### New
+- **The VM page in the new Craie look.** A header card with the VM's state, its system, where it runs and how long it has been up, with Console, Power, Restart, Edit settings and Actions. Below it: CPU, memory and storage meters; the console, the guest (system, host name, IP addresses with a copy button, guest tools, drivers) and a new Protection tile (Ardoise HA, Restart if it crashes, last backup, snapshots); then the hardware and your notes. Works the same on desktop, iPad and iPhone: on iPad the third tile spans the width, on iPhone every tile stacks and Restart and Edit settings move into Actions.
+- **The Host summary in Craie.** A header card with the host's state, license and buttons (Create VM, Maintenance mode, Reboot, Shut down). Then CPU, memory and storage meters; virtual machines, datastores and networking; health, services and the Troubleshoot fixes, one click away. The long hardware and configuration list folds away so the page stays short.
+- **Restart if it crashes.** Turn it on in Edit settings › Options. If the VM crashes, Ardoise powers it back on by itself, up to 3 times an hour so a VM that crashes as it starts never loops. Not while the host is in maintenance mode.
+- **HA restart priority and the owner in Edit settings.** Set a VM's Ardoise HA priority (High, Medium, Low, Off) and its owner (your own, or a tenant) right in Edit settings › Options.
+
+### Fixed
+- **Maintenance mode no longer fails because of a VM that shut down.** A VM that was shut down (or shut itself down) while it was being moved counts as stopped, which is all maintenance mode needs.
+- **Growing a disk says what to do next.** For Windows: Disk Management, right-click the drive, Extend Volume.
+
+
 ## Ardoise 0.9.69
 
 ### New
