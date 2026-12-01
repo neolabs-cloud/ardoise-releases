@@ -2,6 +2,35 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.69
+
+### New
+- **Troubleshoot: fix it with a button.** Each VM has Actions › Troubleshoot with Cancel stuck move, Force power off and Wake from sleep, and each host has Manage › Troubleshoot with Restart management service, Clear stuck tasks and Reconnect datastores. Every fix says what it does and whether it is safe before it runs, the fix that matches what is happening is marked Suggested, and "Show command" shows what Ardoise does underneath for those who want to learn it. Nobody has to type a command. These fixes work even without a license key.
+- **A move that stops making progress says so on the VM page.** After 5 minutes with no progress, the VM page offers Cancel move, Keep waiting or More fixes.
+- **Create VM is a wizard, in the new Craie design.** Five steps on a rail (Name and guest OS, Hardware, Storage and network, Install and options, Ready to complete) with a live summary. The guest OS is a tile, vCPUs, memory and disk have − and + buttons and a slider with what the host has free, and datastores, networks, owners and ISO files are rich pickers with icons, free space and badges. Drivers are a clear choice: Compatible (recommended for installing Windows: Setup finds the disk on its own) or Fast (VirtIO).
+- **Edit settings in Craie.** Hardware, Disks, Network cards, CD/DVD drives, Options and Advanced on a rail, with Live, Cold and New tags on each item, Add tiles, and one Drivers switch that sets every disk and network card at once. Save lights up only when something changed, and closing with unsaved changes asks first.
+- **Snapshots are flagged before a move.** A VM with snapshots can't move between hosts (they stay with the host they were taken on). The move window, maintenance mode and cluster updates now say so up front and name the VMs, instead of failing part way.
+
+### Fixed
+- **VMs no longer go to sleep.** A Windows VM could put itself to sleep and show a black screen that only a command could wake. Sleep is now turned off for every VM, and a VM that is already asleep shows Wake on its page.
+- **Storage page "pool not found".** A temporary folder datastore that a backup opens and closes could break the Storage page and the VM list while it vanished. Ardoise now skips those.
+- **Power off works in any state,** including a VM that is moving or stuck. Power off also stops a stuck move first.
+- **Cancel move works after the management service restarted,** and a move that makes no progress for 10 minutes now stops by itself. The VM keeps running where it was.
+- **HA no longer mistakes a busy host for a dead one.** A long move could delay the run leases HA uses, so HA declared a working host down. Leases now keep renewing whatever the host is busy with.
+- **The VM list stays live during a move.** Moves now run on their own connection to the hypervisor, so pages, leases and the VM list never wait behind one.
+- **Quiesced snapshots have a time limit.** If the guest tools don't answer within 30 seconds, the snapshot is taken without quiescing instead of hanging, and the guest is always thawed.
+- **A VM paused because its storage stopped answering or filled up says so,** with what to do.
+- **Restart management service** is now a button in Manage › Services and Troubleshoot. Running VMs keep running.
+- **HA page:** when every VM is protected, it says so instead of "0 VMs not protected".
+- Add a virtual switch explains when you need one.
+
+### Security
+- **io_uring is turned off on every host,** and **Bluetooth is turned off** (a server has no use for it). Both are common ways in for kernel attacks.
+
+### Notes
+- Windows Setup with Fast (VirtIO) drivers still needs Load driver from the guest tools disc. Compatible is the default for Windows for that reason; switch to Fast in Edit settings › Hardware › Drivers after installing the guest tools.
+
+
 ## Ardoise 0.9.68
 
 ### New
