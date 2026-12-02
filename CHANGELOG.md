@@ -2,6 +2,13 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.74
+
+### Fixed
+- **Every page opens with the Craie header card.** Virtual Machines, Templates, Migration, Tenants (and each tenant), Backups, Cloud Protect, Recovery, Host › Manage and Monitor, Settings, Storage › Adapters, Devices and Cloud Storage, the Datastore browser, Tenant Networks and each LAN, and the cluster's Overview, Updates, HA and Settings now have the same card as Host, Storage and Networking: an icon, the title, a short line of facts and the page's buttons on the right. On iPhone the buttons sit under the title and wrap instead of spilling out.
+- The layout check that runs before every release now fails any page without the header card, so a page can't ship without it again.
+
+
 ## Ardoise 0.9.73
 
 ### New
