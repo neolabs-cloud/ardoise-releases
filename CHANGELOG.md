@@ -2,6 +2,18 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.72
+
+### New
+- **Networking in the new Craie look.** A header card with what the host has and buttons to add a port group, a host network or a virtual switch; tabs for Port groups, Virtual switches, Host networks, Physical adapters, TCP/IP, Firewall and Tailscale. An adapter without a link shows at the top with what it means and Check again. The Port groups tab shows the adapters, the traffic now and the host networks, then one row per port group with its VLAN, its switch and what uses it.
+- **A page for each virtual switch,** with a drawing of it: port groups and host networks on the left, the switch, then its uplinks with their speed (amber when a link is down). Then its settings, port groups and uplinks.
+- **Host networks.** The host can now have more IP addresses than its management one (hn0): one per port group, each carrying what you choose: Management, Ardoise Glide, Storage, Backups or HA heartbeat. A host network never gets a default gateway, so management stays as it is. The Host networks tab shows which network carries what.
+- **Add host network wizard:** port group (an existing one or a new one with its VLAN, and jumbo frames if you want them), IP settings, services, ready to complete. In a cluster it adds the network on every host at once with the next free addresses, then the hosts ping each other with full-size packets; if one can't reach the others, the network is taken off every host again. A host network missing on one host can be added from the tab with one button.
+- **Ardoise Glide uses its network.** When two hosts both have a Glide network in the same subnet, VM moves send memory and disks over it instead of the management network.
+- **HA heartbeat on a second network.** When a host stops answering on its management network but still answers on its HA heartbeat network, Ardoise HA does not restart its VMs elsewhere: the host is alive and its VMs keep running.
+- **Test a network** (single host): check that a host network reaches a NAS or another host with full-size packets.
+
+
 ## Ardoise 0.9.71
 
 ### New
