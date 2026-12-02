@@ -2,6 +2,15 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.73
+
+### New
+- **Teaming and failover for each virtual switch.** Edit teaming opens one window: load balancing (Failover only, By VM, or By IP hash with an LACP group on the physical switch), the failover order as three lanes you drag adapters between (Active, Standby, Unused; arrows on iPad and iPhone), how a failure is detected (link status, or beacon probing of the gateway on the management switch) and Failback. Hosts that never change it keep working exactly as before (Failover only, in uplink order).
+- **A port group's own order.** In a port group's settings, Own failover order picks the adapter it prefers, with the others standing by, while the rest of the switch keeps the switch order. Classic use: Glide or Storage on nic1, everything else on nic0. Works with By VM and By IP hash and needs a VLAN on the port group.
+- **Check after saving.** After a teaming change the switch page checks the team: every adapter has a link, all at the same speed, which adapter carries traffic, and for By IP hash whether the physical switch answers LACP on every adapter, with Use By VM as a one-click fix when it doesn't. Changing the management switch's team is undone by itself unless you keep it, like other network changes.
+- **The switch page** shows the team setting, which port groups follow the switch or keep their own order, what each adapter carries now, and Protected when one adapter can fail with nothing going down.
+
+
 ## Ardoise 0.9.72
 
 ### New
