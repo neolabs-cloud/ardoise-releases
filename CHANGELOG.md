@@ -2,6 +2,18 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.71
+
+### New
+- **The Navigator, like the ESXi Host Client.** One tree on the left: Host (Manage, Monitor), Virtual Machines with a power dot for each VM (each opens to its Monitor, Snapshots and Backups), Storage with each datastore (amber when one is down), Networking, Backups and Tenants, with counts. Branches stay open the way you left them, and « folds it to a column of icons. On iPad it shows the icons; on iPhone it opens from the menu with large rows.
+- **Storage in the new Craie look.** One row per datastore with its type, where it lives, its status and how full it is, plus labels such as Every host, ISO library and Backups only. A datastore that is down shows at the top with Try again. Then the ISO library and, in a cluster, which datastores every host mounts, with Add on that host or Try again when one is missing.
+- **Each datastore has its own page.** Click a datastore in the Navigator or the list: what it is, how full, the space promised to VMs, its read and write speed, which VMs live there, and in a cluster each host's mount with a fix button. Files is the Datastore browser; Monitor shows the last hour.
+- **Add datastore: Test the share, and every host at once.** The NFS step has Test the share, which checks that this host can read and write the share before anything is added. In a cluster, Add on every host is on by default: each host is tested, then the share is added on all of them, or on none.
+
+### Fixed
+- Navigator buttons are large enough to tap on an iPad in landscape.
+
+
 ## Ardoise 0.9.70
 
 ### New
