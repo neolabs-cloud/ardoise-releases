@@ -2,6 +2,20 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.75
+
+### Fixed
+- **One slate: every page fits the screen on a computer.** Pages opened from the Navigator no longer scroll on a desktop browser window, like a hypervisor dashboard: you arrive and everything is in view. iPad and iPhone still scroll, with the same clean layout.
+- **Host summary** is tighter: the meters carry the big number on their title line, Services fit one line each, and Hardware and configuration opens from the link in the header card instead of taking a row of its own.
+- **VM summary**: a shorter console picture, and Hardware in two columns beside Notes.
+- **Monitor › Notifications**: the alert groups sit in one tile, the groups on the left with how many alerts are on, the selected group's alerts on the right. Delivery rules is the last entry.
+- **Cluster › Settings** in three columns. **Cluster › HA**: shorter status and how it works; the Heartbeat table shows how many of each host's VMs are protected, and the Restart priority list scrolls inside its tile when there are many VMs.
+- **A host's summary in a cluster** drops the cluster button from its header card: the path line above it already leads there.
+- **Cluster › Overview** shows the four most recent moves and up to four shared datastores (with a link to the rest).
+- Charts are a little flatter on a computer, so VM Monitor fits.
+- The layout check that runs before every release now fails any desktop page that scrolls (1600 x 900 and 1900 x 960 windows), so a page can't slip back.
+
+
 ## Ardoise 0.9.74
 
 ### Fixed
