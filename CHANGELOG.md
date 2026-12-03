@@ -2,6 +2,13 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.76
+
+### Fixed
+- **VM summary console.** 0.9.75 squeezed the console picture to fit the page, with dark bars around it. The Console tile now stands on the left over two rows and the picture keeps the screen's own shape, about twice as big, with no bars at any resolution. Notes sit in the same tile under the buttons; Guest and Protection are on the right, Hardware in two columns under them. The page still fits one screen on a computer.
+- In a cluster, the host line above a host's pages is a little shorter, so cluster VM pages fit too.
+
+
 ## Ardoise 0.9.75
 
 ### Fixed
