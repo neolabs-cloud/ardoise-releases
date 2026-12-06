@@ -2,6 +2,19 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.77
+
+### New
+- **Recover a host.** When a host's boot device dies (BOSS card, SD card, USB stick or disk), boot the 0.9.77 installer and pick Recover a host. It finds the host on its datastore disks (or on a NAS share you type), shows its name, address, datastores and VMs, and installs Ardoise on the new boot device you pick. Nothing on the datastores is erased: the disks that hold them are not even offered. You type only a new root password. At the first start the host has its name, address, network, firewall, time, schedules and startup order back, reconnects its datastores, registers its VMs and starts them as they were set to.
+- **Host settings file.** Each datastore now holds `<host>.host-settings.json` in its ardoise-config folder, next to the locked nightly copies: the host's settings with no passwords, NAS logins, certificate keys or license key. It is rewritten within a minute of a change. Each VM's own settings file beside its disks is unchanged.
+- **Finish recovering** (Manage › Configuration backup). What needs a password waits here after a recovery: paste the recovery passphrase once to bring back other users, NAS logins, the certificate and the license from the newest locked copy, or type a NAS login to reconnect that datastore and its VMs. A one-time notice at sign-in says what is waiting. Optional: Hide for now keeps the host running as it is.
+- **Boot-media mode.** Installed on a USB stick or SD card, Ardoise keeps no VMs on it (no datastore1), like ESXi, so the card doesn't wear out. The installer says to add a datastore on another disk.
+- If the machine's network adapters changed, Recover a host asks which adapter carries the host's address, and other switches keep the adapters that are still there.
+
+### Fixed
+- Edit settings › Options: Change order no longer splits over two lines when the startup text is long.
+
+
 ## Ardoise 0.9.76
 
 ### Fixed
