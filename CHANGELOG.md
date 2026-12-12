@@ -2,6 +2,20 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.78
+
+### New
+- **Port group settings (networking phase 3).** Edit a port group opens a short step-by-step window: General, VLAN, Security, Traffic shaping, Failover and Review. The Port groups list has a new Security · Shaping column.
+- **VLAN modes.** None (untagged only), One VLAN (1 to 4094), All VLANs (trunk, what ESXi calls VLAN 4095) and Some VLANs (trunk with a list such as 10, 20, 30-39). On a trunk the VM gets the listed VLANs with their tags and everything else is dropped.
+- **Security.** Promiscuous mode, MAC address changes and Forged transmits, set per port group, or left as Same as the switch (the default). Enforced on the host for each VM network adapter, and kept as VMs start, stop and move.
+- **Traffic shaping.** Average and peak bandwidth (Mb/s) and burst size (MB) for traffic from each VM on the port group.
+
+### Changed
+- VMs on a port group with VLAN None now get untagged traffic only. Tagged frames to or from them are dropped. Use All VLANs or Some VLANs for a VM that tags its own traffic.
+- Existing switches keep how they worked before: MAC address changes and Forged transmits allowed, Promiscuous off. New switches start with all three off.
+- A host network (hn) can't be on a trunk port group.
+
+
 ## Ardoise 0.9.77
 
 ### New
