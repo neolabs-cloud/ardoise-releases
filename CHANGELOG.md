@@ -2,6 +2,20 @@
 
 What changed in each version, newest first. Download the latest version at https://download.neolabs.cloud/ardoise
 
+## Ardoise 0.9.79
+
+### Fixed
+- **The host always starts on its own.** After a restart from the web client, a host could stop at the boot menu and wait for someone to press Enter, with no countdown. The boot menu is now hidden and Ardoise starts after 3 seconds on every host, whatever its older boot settings say, also after a start that didn't finish. Keys from a KVM or a keyboard left plugged in no longer stop it. Esc (or F4) during the start still shows the menu, with safe mode. The update rebuilds the boot menu, and if it ever lacks these lines the host rebuilds it itself at its next start.
+- **Exit maintenance mode starts the VMs again.** The VMs that maintenance mode shut down start again when you exit it. If the host restarted during maintenance mode, the VMs set to start with the host start too, in their startup order, like a normal start. It shows as "Start VMs after maintenance" in Recent tasks. If you exit maintenance mode while VMs are still shutting down, Ardoise stops shutting them down and never powers off a VM it just started.
+- **The console shows maintenance mode.** The host's monitor shows MAINTENANCE (Maintenance mode on the other console looks) while the host is in maintenance mode, instead of HEALTHY.
+- **A clean screen at a restart.** System messages no longer show on the host's monitor while it shuts down.
+- **Cluster updates show every host's time,** also the host you are signed in to (it restarts during the update), and "under 1 min" for a host that needed no restart.
+
+### Changed
+- The support file (Export logs, on Monitor and in the host Actions menu) includes the boot menu settings: the settings files, and from the menu only the lines for its timer, marks and entries. No password lines.
+- A new release check boots the real boot menu under UEFI and fails the release unless the host starts on its own, also with an older host's settings and with stray keys pressed.
+
+
 ## Ardoise 0.9.78
 
 ### New
